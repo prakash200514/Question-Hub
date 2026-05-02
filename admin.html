@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewMaster | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar">
+        <div class="logo">
+            <img src="images/logo.png" alt="InterviewMaster Logo" id="nav-logo">
+            <span>InterviewMaster Admin</span>
+        </div>
+        <nav class="admin-nav">
+            <a href="#" class="admin-nav-item active">
+                <span>📊</span> <span>Dashboard</span>
+            </a>
+            <a href="#" class="admin-nav-item">
+                <span>⏳</span> <span>Pending Approvals</span>
+            </a>
+            <a href="#" class="admin-nav-item">
+                <span>📚</span> <span>All Resources</span>
+            </a>
+            <a href="index.html" class="admin-nav-item">
+                <span>🏠</span> <span>Back to Site</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <header style="margin-bottom: 2rem;">
+            <h1>Welcome back, <span class="gradient-text">Admin</span></h1>
+            <p>You have new resources waiting for approval.</p>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card glass">
+                <h4>Total Resources</h4>
+                <div class="value" id="total-resources">0</div>
+            </div>
+            <div class="stat-card glass">
+                <h4>Pending Approvals</h4>
+                <div class="value" id="pending-count" style="color: #ffc107;">0</div>
+            </div>
+            <div class="stat-card glass">
+                <h4>Approved Today</h4>
+                <div class="value" id="approved-today" style="color: var(--accent-primary);">0</div>
+            </div>
+        </section>
+
+        <section class="admin-table-container glass">
+            <div style="padding: 1.5rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                <h3>Pending Approval Queue</h3>
+                <button class="btn btn-secondary btn-small" onclick="clearAllData()">Clear All Data (Debug)</button>
+            </div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Subject</th>
+                        <th>Grade</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="pending-table-body">
+                    <!-- Rows injected by admin.js -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
